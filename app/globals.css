@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: "Avenir Next", "Trebuchet MS", "Gill Sans", sans-serif;
+  --font-body: "Aptos", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+  --background: 44 33% 97%;
+  --foreground: 162 60% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 162 60% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 162 60% 8%;
+  --primary: 154 66% 34%;
+  --primary-foreground: 40 40% 98%;
+  --secondary: 154 20% 92%;
+  --secondary-foreground: 162 60% 12%;
+  --muted: 44 20% 92%;
+  --muted-foreground: 160 12% 36%;
+  --accent: 18 90% 58%;
+  --accent-foreground: 40 40% 98%;
+  --destructive: 0 82% 56%;
+  --destructive-foreground: 40 40% 98%;
+  --border: 150 20% 84%;
+  --input: 150 20% 84%;
+  --ring: 154 66% 34%;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 160 38% 8%;
+  --foreground: 40 38% 96%;
+  --card: 160 34% 10%;
+  --card-foreground: 40 38% 96%;
+  --popover: 160 34% 10%;
+  --popover-foreground: 40 38% 96%;
+  --primary: 154 70% 50%;
+  --primary-foreground: 162 60% 8%;
+  --secondary: 162 24% 16%;
+  --secondary-foreground: 40 38% 96%;
+  --muted: 162 24% 16%;
+  --muted-foreground: 155 12% 70%;
+  --accent: 24 92% 62%;
+  --accent-foreground: 162 60% 8%;
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 40 38% 96%;
+  --border: 162 24% 20%;
+  --input: 162 24% 20%;
+  --ring: 154 70% 50%;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(249, 115, 22, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 25%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 30%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 90%);
+  z-index: -1;
+}
+
+.glass {
+  @apply border border-white/10 bg-white/10 backdrop-blur-xl dark:bg-black/20;
+}
+
+.page-shell {
+  @apply mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-32 pt-6 sm:px-6 lg:px-8;
+}
+
+.section-title {
+  @apply text-2xl font-semibold tracking-tight;
+}
+
+.surface {
+  @apply rounded-3xl border bg-card/85 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur dark:bg-card/70;
+}
